@@ -1,60 +1,43 @@
-/* Static-site SEO helpers. The confirmed deployment origin is intentionally supplied at build time. */
+/* Static-site SEO helpers. A production origin is supplied by site-config.js. */
 (function () {
-  const ORIGIN = window.PARAZIT_SITE_ORIGIN || "";
-  const setMeta = (selector, attribute, value) => {
-    let node = document.head.querySelector(selector);
-    if (!node) {
-      node = document.createElement("meta");
-      const match = selector.match(/\[([^=]+)="([^"]+)"\]/);
-      if (match) node.setAttribute(match[1], match[2]);
-      document.head.appendChild(node);
-    }
-    node.setAttribute("content", value);
+  const ORIGIN = String(window.PARAZIT_SITE_ORIGIN || "").replace(/\/$/, "");
+  const setMeta = (key, value, property) => {
+    let node = document.head.querySelector('meta[' + (property ? "property" : "name") + '="' + key + '"]');
+    if (!node) { node = document.createElement("meta"); node.setAttribute(property ? "property" : "name", key); document.head.appendChild(node); }
+    node.content = value;
   };
-  const setLink = (rel, href) => {
-    let node = document.head.querySelector('link[rel="' + rel + '"]');
-    if (!node) {
-      node = document.createElement("link");
-      node.rel = rel;
-      document.head.appendChild(node);
-    }
-    node.href = href;
-  };
-  function absolute(path) {
+  const absolute = (path) => {
     if (/^https?:\/\//i.test(path || "")) return path;
-    if (!ORIGIN) return path || "";
-    return new URL(path || "", ORIGIN.replace(/\/$/, "") + "/").href;
-  }
+    return ORIGIN ? new URL(path || "", ORIGIN + "/").href : path || "";
+  };
+  const setCanonical = (path) => {
+    if (!ORIGIN) return;
+    const url = absolute(path);
+    let node = document.head.querySelector('link[rel="canonical"]');
+    if (!node) { node = document.createElement("link"); node.rel = "canonical"; document.head.appendChild(node); }
+    node.href = url;
+    setMeta("og:url", url, true);
+  };
   function update(data) {
     if (!data || !data.title) return;
     document.title = data.title;
     if (data.description) {
-      setMeta('meta[name="description"]', "name", data.description);
-      setMeta('meta[property="og:description"]', "property", data.description);
-      setMeta('meta[name="twitter:description"]', "name", data.description);
+      setMeta("description", data.description);
+      setMeta("og:description", data.description, true);
+      setMeta("twitter:description", data.description);
     }
-    setMeta('meta[property="og:title"]', "property", data.title);
-    setMeta('meta[name="twitter:title"]', "name", data.title);
-    const image = data.image ? absolute(data.image) : "";
-    if (image) {
-      setMeta('meta[property="og:image"]', "property", image);
-      setMeta('meta[property="og:image:alt"]', "property", data.imageAlt || data.title);
-      setMeta('meta[name="twitter:image"]', "name", image);
-      setMeta('meta[name="twitter:image:alt"]', "name", data.imageAlt || data.title);
+    setMeta("og:title", data.title, true);
+    setMeta("twitter:title", data.title);
+    if (data.image) {
+      const image = absolute(data.image);
+      setMeta("og:image", image, true);
+      setMeta("og:image:alt", data.imageAlt || data.title, true);
+      setMeta("twitter:image", image);
+      setMeta("twitter:image:alt", data.imageAlt || data.title);
     }
-    if (data.robots) setMeta('meta[name="robots"]', "name", data.robots);
-    if (ORIGIN) {
-      const canonical = absolute(location.pathname + location.search);
-      setLink("canonical", canonical);
-      setMeta('meta[property="og:url"]', "property", canonical);
-    }
+    if (data.robots) setMeta("robots", data.robots);
+    if (ORIGIN) setCanonical(location.pathname + location.search);
   }
-  window.PARAZIT_SEO = { update, absolute };
-  if (ORIGIN) {
-    const canonical = absolute(location.pathname);
-    setLink("canonical", canonical);
-    setMeta('meta[property="og:url"]', "property", canonical);
-    setMeta('meta[property="og:image"]', "property", absolute(document.querySelector('meta[property="og:image"]')?.content || "images/venice-1.jpg"));
-    setMeta('meta[name="twitter:image"]', "name", absolute(document.querySelector('meta[name="twitter:image"]')?.content || "images/venice-1.jpg"));
-  }
+  window.PARAZIT_SEO = { update, absolute, setCanonical };
+  setCanonical(location.pathname);
 })();
