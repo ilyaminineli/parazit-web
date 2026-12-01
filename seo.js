@@ -39,5 +39,9 @@
     if (ORIGIN) setCanonical(location.pathname + location.search);
   }
   window.PARAZIT_SEO = { update, absolute, setCanonical };
+  const imageMeta = document.querySelector('meta[property="og:image"]');
+  const twitterImageMeta = document.querySelector('meta[name="twitter:image"]');
+  if (ORIGIN && imageMeta && imageMeta.content) imageMeta.content = absolute(imageMeta.content);
+  if (ORIGIN && twitterImageMeta && twitterImageMeta.content) twitterImageMeta.content = absolute(twitterImageMeta.content);
   setCanonical(location.pathname);
 })();
