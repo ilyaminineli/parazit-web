@@ -966,3 +966,56 @@ main {
     display: block;
   }
 }
+
+
+/* Reading, keyboard and responsive refinements; the archive's visual system is retained. */
+.skip-link {
+  position: fixed;
+  z-index: 10000;
+  top: 8px;
+  left: 8px;
+  transform: translateY(-160%);
+  padding: 12px 16px;
+  background: var(--black);
+  color: var(--white);
+  border: 2px solid var(--white);
+}
+.skip-link:focus { transform: translateY(0); }
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 3px;
+}
+button:disabled, input:disabled, select:disabled { cursor: not-allowed; opacity: .6; }
+p { line-height: 1.7; }
+.page-header p, .hero-copy, .info-module > p, .text-module p { line-height: 1.75; }
+.material-reading {
+  font-size: clamp(15px, 1.05vw, 17px);
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.material-reading p { margin: 0 0 1.15em; }
+.material-reading li { margin-bottom: .6em; line-height: 1.7; }
+.material-reading ul, .material-reading ol { padding-left: 1.5em; margin: .8em 0 1.2em; }
+.material-reading h2, .material-reading h3, .material-reading h4 { margin: 1.6em 0 .65em; line-height: 1.2; }
+.material-reading a, .detail-head a, .detail-sources a { text-decoration-thickness: 1px; text-underline-offset: .18em; }
+.archive-record, .index-row, .relation-row, .source-row, .search-result { min-height: 48px; }
+.record-card, .timeline-item, .archive-record, .index-row, .gallery-item { touch-action: manipulation; }
+img { max-width: 100%; }
+#recordDetail { overflow-wrap: anywhere; }
+.detail-head p { max-width: 78ch; line-height: 1.75; }
+@media (max-width: 600px) {
+  body { font-size: 14px; }
+  .site-shell { width: 100%; }
+  .red-module { padding: 18px 14px; }
+  .hero-copy, .info-module > p, .page-header p { font-size: 14px; }
+  .page-header { padding: 28px 14px 22px; }
+  .page-header h2 { font-size: clamp(3.2rem, 16vw, 5.5rem); line-height: .9; }
+  .material-reading { max-height: 68vh; padding: 18px 0 8px; }
+  .search-panel { padding: 24px 16px; }
+  .search-panel input { font-size: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
