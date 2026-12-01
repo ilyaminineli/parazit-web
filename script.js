@@ -476,7 +476,8 @@ function openRecord(type, id, updateHash = true) {
   const detailHeadingId = "archive-record-heading";
   $("#recordDetail").innerHTML =
     `<div class="detail-head"><span class="eyebrow">${esc(labelFor(type))} / ${esc(record.archiveId || id)}</span><h2 id="${detailHeadingId}">${esc(title)}</h2><p>${esc(description)}</p></div>${image ? `<img class="detail-image" src="${esc(image)}" alt="${esc(title)}">` : ""}<div class="detail-grid">${detailCell("DATE / YEAR", record.start && record.end ? `${record.start} → ${record.end}` : record.year || record.date || record.capturedAt || "—")}${detailCell("STATUS", record.status || record.confidence || "—")}${detailCell("PLACE", venueName(record))}${detailCell("TYPE", record.type || record.role || record.platform || "—")}</div>${record.url ? `<a class="detail-action" href="${esc(record.url)}" target="_blank" rel="noopener">OPEN EXTERNAL RECORD →</a>` : ""}${renderRelations(rels)}${renderSources(sources)}`;
-  dialog.setAttribute("aria-labelledby", detailHeadingId);\n  if (!dialog.open) dialog.showModal();
+  dialog.setAttribute("aria-labelledby", detailHeadingId);
+  if (!dialog.open) dialog.showModal();
 }
 
 function closeRecord() {
