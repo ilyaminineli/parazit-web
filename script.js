@@ -397,9 +397,12 @@ function renderIndex() {
     },
   };
   const config = configs[state.indexTab] || configs.artists;
-  $$(".index-tab").forEach((tab) =>
-    tab.classList.toggle("active", tab.dataset.indexTab === state.indexTab),
-  );
+  $(".index-tab").forEach((tab) => {
+    const selected = tab.dataset.indexTab === state.indexTab;
+    tab.classList.toggle("active", selected);
+    tab.setAttribute("aria-selected", String(selected));
+    tab.setAttribute("tabindex", selected ? "0" : "-1");
+  });
   $("#indexContent").innerHTML =
     `<div class="index-list">${config.records.map((item, i) => `<button type="button" class="index-row" data-record-type="${config.type}" data-record-id="${esc(item.id)}"><span class="index-num">${String(i + 1).padStart(3, "0")} / ${esc(item.archiveId || "")}</span><span class="index-name">${esc(config.name(item))}</span><span class="index-role">${esc(config.meta(item))}</span></button>`).join("")}</div>`;
 }
