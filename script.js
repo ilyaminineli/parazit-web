@@ -470,9 +470,13 @@ function openRecord(type, id, updateHash = true) {
   const image = record.images?.[0];
   const title = record.name || record.title || record.originalUrl || id;
   const description = record.description || record.bio || record.notes || "";
+  const pageTitle = `${title} — ${labelFor(type).toLowerCase()} / PARAZIT`;
+  const pageDescription = String(description || `${title} — архивная запись PARAZIT. Тип записи: ${labelFor(type).toLowerCase()}; идентификатор: ${record.archiveId || id}.`).replace(/\s+/g, " ").slice(0, 300);
+  if (window.PARAZIT_SEO) window.PARAZIT_SEO.update({ title: pageTitle, description: pageDescription, image, imageAlt: title, robots: "noindex,follow" });
+  const detailHeadingId = "archive-record-heading";
   $("#recordDetail").innerHTML =
-    `<div class="detail-head"><span class="eyebrow">${esc(labelFor(type))} / ${esc(record.archiveId || id)}</span><h2>${esc(title)}</h2><p>${esc(description)}</p></div>${image ? `<img class="detail-image" src="${esc(image)}" alt="${esc(title)}">` : ""}<div class="detail-grid">${detailCell("DATE / YEAR", record.start && record.end ? `${record.start} → ${record.end}` : record.year || record.date || record.capturedAt || "—")}${detailCell("STATUS", record.status || record.confidence || "—")}${detailCell("PLACE", venueName(record))}${detailCell("TYPE", record.type || record.role || record.platform || "—")}</div>${record.url ? `<a class="detail-action" href="${esc(record.url)}" target="_blank" rel="noopener">OPEN EXTERNAL RECORD →</a>` : ""}${renderRelations(rels)}${renderSources(sources)}`;
-  if (!dialog.open) dialog.showModal();
+    `<div class="detail-head"><span class="eyebrow">${esc(labelFor(type))} / ${esc(record.archiveId || id)}</span><h2 id="${detailHeadingId}">${esc(title)}</h2><p>${esc(description)}</p></div>${image ? `<img class="detail-image" src="${esc(image)}" alt="${esc(title)}">` : ""}<div class="detail-grid">${detailCell("DATE / YEAR", record.start && record.end ? `${record.start} → ${record.end}` : record.year || record.date || record.capturedAt || "—")}${detailCell("STATUS", record.status || record.confidence || "—")}${detailCell("PLACE", venueName(record))}${detailCell("TYPE", record.type || record.role || record.platform || "—")}</div>${record.url ? `<a class="detail-action" href="${esc(record.url)}" target="_blank" rel="noopener">OPEN EXTERNAL RECORD →</a>` : ""}${renderRelations(rels)}${renderSources(sources)}`;
+  dialog.setAttribute("aria-labelledby", detailHeadingId);\n  if (!dialog.open) dialog.showModal();
 }
 
 function closeRecord() {
