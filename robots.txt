@@ -2,4 +2,5 @@
 User-agent: *
 Allow: /
 
-# Sitemap is enabled once the production origin is supplied in site-config.js.
+# The sitemap generator is available at scripts/generate-sitemap.mjs.
+# Add an absolute Sitemap directive here only after confirming the production domain.
