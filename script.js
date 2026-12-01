@@ -512,7 +512,18 @@ function routeFromHash() {
   }
   const allowed = ["home", "archive", "gallery", "index", "about"];
   const view = allowed.includes(raw) ? raw : "home";
-  $$(".view").forEach((section) =>
+  const viewMeta = {
+    home: ["PARAZIT / DIGITAL ARCHIVE — цифровой архив", "Цифровой архив PARAZIT: выставочная история художественного объединения, художники, произведения, площадки, документы и визуальные материалы, связанные с источниками и архивными записями."],
+    archive: ["PARAZIT / ARCHIVE — выставочная хронология", "Хронология выставок, внешних проектов и ярмарочного участия PARAZIT с архивными идентификаторами, сведениями о площадках и источниками."],
+    gallery: ["PARAZIT / GALLERY — визуальный архив", "Визуальный индекс цифрового архива PARAZIT: изображения произведений и выставок, связанные с конкретными архивными записями."],
+    index: ["PARAZIT / INDEX — каталог записей", "Индекс цифрового архива PARAZIT: художники, выставки, произведения, документы, площадки и исторические версии сайта."],
+    about: ["PARAZIT / ABOUT — об архиве", "О цифровом архиве PARAZIT, его реляционной структуре, источниках, историческом сайте и текущих материалах."]
+  };
+  if (window.PARAZIT_SEO && viewMeta[view]) {
+    const meta = viewMeta[view];
+    window.PARAZIT_SEO.update({ title: meta[0], description: meta[1], robots: "index,follow,max-image-preview:large" });
+  }
+  $(".view").forEach((section) =>
     section.classList.toggle("active", section.dataset.view === view),
   );
   $$(".primary-nav [data-route]").forEach((link) =>
