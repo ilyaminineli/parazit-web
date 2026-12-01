@@ -35,9 +35,9 @@ Do not recycle IDs.
 
 ```json
 {
-  "from": {"type": "exhibition", "id": "exh-trained-spectator-2022"},
+  "from": { "type": "exhibition", "id": "exh-trained-spectator-2022" },
   "relation": "held-at",
-  "to": {"type": "venue", "id": "venue-gisich-projects"},
+  "to": { "type": "venue", "id": "venue-gisich-projects" },
   "sourceIds": ["src-gisich-2022"]
 }
 ```

@@ -32,17 +32,17 @@ JSON DATA
 
 ## Current entity layers
 
-| File | Purpose |
-| --- | --- |
-| `archive.json` | archive identity + chronology + editorial notes |
-| `artists.json` | artist/person index |
-| `exhibitions.json` | exhibitions and external projects |
-| `artworks.json` | individual works |
-| `venues.json` | places and host institutions |
-| `documents.json` | catalogues, exhibition pages, articles, documentary records |
-| `snapshots.json` | historical versions of the PARAZIT website |
-| `sources.json` | provenance/source registry |
-| `relations.json` | canonical relationship graph |
+| File               | Purpose                                                     |
+| ------------------ | ----------------------------------------------------------- |
+| `archive.json`     | archive identity + chronology + editorial notes             |
+| `artists.json`     | artist/person index                                         |
+| `exhibitions.json` | exhibitions and external projects                           |
+| `artworks.json`    | individual works                                            |
+| `venues.json`      | places and host institutions                                |
+| `documents.json`   | catalogues, exhibition pages, articles, documentary records |
+| `snapshots.json`   | historical versions of the PARAZIT website                  |
+| `sources.json`     | provenance/source registry                                  |
+| `relations.json`   | canonical relationship graph                                |
 
 See [ARCHIVE_SCHEMA.md](ARCHIVE_SCHEMA.md) before adding records.
 

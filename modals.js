@@ -1,7 +1,7 @@
 // Update your modal creation functions:
 function createArtistModal(artistId) {
-    const data = artistData[artistId];
-    return `
+  const data = artistData[artistId];
+  return `
         <div class="artist-modal-overlay" onclick="closeModal(event)">
             <div class="artist-modal" onclick="event.stopPropagation()">
                 <button class="modal-close" onclick="closeModal()">&times;</button>
@@ -18,10 +18,10 @@ function createArtistModal(artistId) {
 }
 
 function createExhibitionModal(exhibitionId) {
-    currentExhibition = exhibitionData[exhibitionId];
-    currentExhibitionIndex = 0;
+  currentExhibition = exhibitionData[exhibitionId];
+  currentExhibitionIndex = 0;
 
-    return `
+  return `
         <div class="exhibition-modal-overlay" onclick="closeModal(event)">
             <div class="exhibition-modal" onclick="event.stopPropagation()">
                 <button class="modal-close" onclick="closeModal()">&times;</button>
