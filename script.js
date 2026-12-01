@@ -403,6 +403,12 @@ function renderIndex() {
     tab.setAttribute("aria-selected", String(selected));
     tab.setAttribute("tabindex", selected ? "0" : "-1");
   });
+  const tabNames = { artists: "artists", exhibitions: "exhibitions", artworks: "works", documents: "documents", venues: "venues", snapshots: "snapshots" };
+  if (window.PARAZIT_SEO) window.PARAZIT_SEO.update({
+    title: "PARAZIT / INDEX — " + (tabNames[state.indexTab] || "artists"),
+    description: "Индекс PARAZIT: " + (tabNames[state.indexTab] || "artists") + " в связанном цифровом архиве с идентификаторами, отношениями и архивными источниками.",
+    robots: "index,follow,max-image-preview:large"
+  });
   $("#indexContent").innerHTML =
     `<div class="index-list">${config.records.map((item, i) => `<button type="button" class="index-row" data-record-type="${config.type}" data-record-id="${esc(item.id)}"><span class="index-num">${String(i + 1).padStart(3, "0")} / ${esc(item.archiveId || "")}</span><span class="index-name">${esc(config.name(item))}</span><span class="index-role">${esc(config.meta(item))}</span></button>`).join("")}</div>`;
 }
