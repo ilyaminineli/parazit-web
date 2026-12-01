@@ -1,0 +1,5 @@
+# Public archive content is crawlable. Private and non-public areas do not exist in this static deployment.
+User-agent: *
+Allow: /
+
+# Sitemap is enabled once the production origin is supplied in site-config.js.
