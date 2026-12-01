@@ -1019,3 +1019,8 @@ img { max-width: 100%; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+
+/* Ensure the moving archive ticker respects visitor motion preferences. */
+@media (prefers-reduced-motion: reduce) {
+  .ticker { animation: none; }
+}
