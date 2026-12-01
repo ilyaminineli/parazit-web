@@ -3,128 +3,76 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>PARAZIT / COLLECTION</title>
+    <meta name="description" content="Фотоколлекция из цифрового архива PARAZIT. Документация представлена как архивный материал с сохранением исходной структуры и имён файлов." />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PARAZIT Digital Archive" />
+    <meta property="og:title" content="PARAZIT / IMAGE COLLECTION" />
+    <meta property="og:description" content="Фотодокументация и исходные изображения из цифрового архива PARAZIT." />
+    <meta property="og:locale" content="ru_RU" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>PARAZIT / IMAGE COLLECTION</title>
     <link rel="stylesheet" href="styles.css" />
+    <script src="seo.js" defer></script>
     <style>
-      .collection-page {
-        padding: 28px 0 70px;
-      }
-      .collection-head {
-        display: flex;
-        justify-content: space-between;
-        gap: 16px;
-        align-items: end;
-        margin-bottom: 20px;
-      }
-      .collection-grid {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 8px;
-      }
-      .collection-grid figure {
-        margin: 0;
-        border: 1px solid var(--line, #111);
-        background: var(--paper, #f4f1e8);
-      }
-      .collection-grid img {
-        display: block;
-        width: 100%;
-        aspect-ratio: 4/3;
-        object-fit: cover;
-      }
-      .collection-grid figcaption {
-        padding: 8px;
-        font-size: 10px;
-        line-height: 1.3;
-      }
-      .collection-error {
-        padding: 30px;
-        border: 1px solid var(--line, #111);
-      }
-      @media (max-width: 900px) {
-        .collection-grid {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-        .collection-head {
-          display: block;
-        }
-      }
+      .collection-page { padding: 28px 0 70px; }
+      .collection-head { display:flex; justify-content:space-between; gap:16px; align-items:end; margin-bottom:20px; }
+      .collection-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+      .collection-grid figure { margin:0; border:1px solid var(--line,#111); background:var(--paper,#f4f1e8); }
+      .collection-grid img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; }
+      .collection-grid figcaption { padding:8px; font-size:11px; line-height:1.45; overflow-wrap:anywhere; }
+      .collection-error { padding:30px; border:1px solid var(--line,#111); }
+      @media(max-width:900px){.collection-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.collection-head{display:block}}
+      @media(max-width:520px){.collection-grid{grid-template-columns:1fr}}
     </style>
   </head>
   <body>
+    <a class="skip-link" href="#collectionMain">ПЕРЕЙТИ К СОДЕРЖАНИЮ</a>
     <div class="site-shell">
       <header class="masthead">
-        <a class="brand" href="index.html#home">PARAZIT</a>
-        <nav class="primary-nav">
-          <a href="index.html#archive">ARCHIVE</a
-          ><a href="index.html#gallery">GALLERY</a
-          ><a href="index.html#index">INDEX</a
-          ><a href="materials.html">MATERIALS</a
-          ><a href="index.html#about">ABOUT</a>
+        <a class="brand" href="index.html#home" aria-label="PARAZIT — главная">PARAZIT</a>
+        <nav class="primary-nav" aria-label="Main navigation">
+          <a href="index.html#archive">ARCHIVE</a><a href="index.html#gallery">GALLERY</a><a href="index.html#index">INDEX</a><a href="materials.html">MATERIALS</a><a href="index.html#about">ABOUT</a>
         </nav>
       </header>
-      <div class="system-strip">
-        <div class="ticker">PARAZIT IMAGE ARCHIVE • COLLECTION VIEWER •</div>
-      </div>
-      <main class="collection-page">
+      <div class="system-strip"><div class="ticker">PARAZIT IMAGE ARCHIVE • COLLECTION VIEWER •</div></div>
+      <main id="collectionMain" class="collection-page">
         <div class="collection-head">
-          <div>
-            <span class="eyebrow">IMAGE COLLECTION</span>
-            <h1 id="title">LOADING…</h1>
-            <p id="meta"></p>
-          </div>
-          <a class="system-action" href="index.html#archive">← ARCHIVE</a>
+          <div><span class="eyebrow">IMAGE COLLECTION</span><h1 id="title">ЗАГРУЗКА…</h1><p id="meta"></p></div>
+          <a class="system-action" href="materials.html">← MATERIALS</a>
         </div>
-        <div id="grid" class="collection-grid"></div>
+        <div id="grid" class="collection-grid" aria-live="polite"></div>
       </main>
-      <footer class="footer">
-        <span>PARAZIT / DIGITAL ARCHIVE</span><span>IMAGE COLLECTION</span
-        ><span><a href="materials.html">MATERIALS ↗</a></span>
-      </footer>
+      <footer class="footer"><span>PARAZIT / DIGITAL ARCHIVE</span><span>IMAGE COLLECTION</span><span><a href="materials.html">MATERIALS ↗</a></span></footer>
     </div>
     <script>
-      const esc = (v) =>
-        String(v ?? "").replace(
-          /[&<>\"]/g,
-          (c) =>
-            ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '\"': "&quot;" })[c],
-        );
+      const esc = (v) => String(v ?? "").replace(/[&<>"]/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
       const params = new URLSearchParams(location.search);
       const folder = params.get("folder");
-      const raw = (p) =>
-        "https://raw.githubusercontent.com/ELIASADAMS/parazit-web/main/" +
-        p.split("/").map(encodeURIComponent).join("/");
+      const owner = "ilyaminineli";
+      const repo = "parazit-web";
+      const branch = "main";
+      const raw = (p) => "https://raw.githubusercontent.com/" + owner + "/" + repo + "/" + branch + "/" + p.split("/").map(encodeURIComponent).join("/");
       async function init() {
-        if (!folder) {
-          throw new Error("Missing collection folder");
-        }
-        const url =
-          "https://api.github.com/repos/ELIASADAMS/parazit-web/contents/" +
-          folder.split("/").map(encodeURIComponent).join("/") +
-          "?ref=main";
-        const r = await fetch(url);
-        if (!r.ok) throw new Error("Collection not found");
-        const files = await r.json();
-        const images = files.filter(
-          (x) => x.type === "file" && /\.(jpe?g|png|gif|webp)$/i.test(x.name),
-        );
-        document.title = "PARAZIT / " + folder.split("/").pop();
-        document.getElementById("title").textContent = folder.split("/").pop();
-        document.getElementById("meta").textContent =
-          images.length + " IMAGES / SOURCE DIRECTORY PRESERVED";
-        document.getElementById("grid").innerHTML =
-          images
-            .map(
-              (x, i) =>
-                `<figure><a href="${raw(x.path)}" target="_blank" rel="noopener"><img src="${raw(x.path)}" alt="${esc(x.name)}" loading="lazy"></a><figcaption>${String(i + 1).padStart(3, "0")} / ${esc(x.name)}</figcaption></figure>`,
-            )
-            .join("") ||
-          '<div class="collection-error">NO IMAGE FILES IN COLLECTION</div>';
+        if (!folder || !folder.startsWith("images/") || folder.split("/").includes("..")) throw new Error("Некорректный путь коллекции");
+        const url = "https://api.github.com/repos/" + owner + "/" + repo + "/contents/" + folder.split("/").map(encodeURIComponent).join("/") + "?ref=" + branch;
+        const response = await fetch(url);
+        if (!response.ok) throw new Error("Коллекция не найдена");
+        const files = await response.json();
+        const images = files.filter((x) => x.type === "file" && /\.(jpe?g|png|gif|webp|avif)$/i.test(x.name));
+        const name = folder.split("/").pop();
+        const title = "PARAZIT / " + name;
+        document.title = title + " — фотоколлекция";
+        const description = "Фотоколлекция «" + name + "» из цифрового архива PARAZIT. " + images.length + " изображений; исходные имена файлов сохранены.";
+        if (window.PARAZIT_SEO) window.PARAZIT_SEO.update({title,description,image:images[0] ? raw(images[0].path) : null,robots:"index,follow,max-image-preview:large"});
+        document.getElementById("title").textContent = name;
+        document.getElementById("meta").textContent = images.length + " ИЗОБРАЖЕНИЙ / ИСХОДНАЯ ДИРЕКТОРИЯ СОХРАНЕНА";
+        document.getElementById("grid").innerHTML = images.map((x,i) => '<figure><a href="' + raw(x.path) + '" target="_blank" rel="noopener"><img src="' + raw(x.path) + '" alt="' + esc(name + " — " + x.name) + '" loading="lazy" decoding="async"></a><figcaption>' + String(i+1).padStart(3,"0") + " / " + esc(x.name) + "</figcaption></figure>").join("") || '<div class="collection-error">В КОЛЛЕКЦИИ НЕТ ИЗОБРАЖЕНИЙ</div>';
       }
-      init().catch((e) => {
+      init().catch((error) => {
+        document.title = "PARAZIT / COLLECTION ERROR";
         document.getElementById("title").textContent = "COLLECTION ERROR";
-        document.getElementById("grid").innerHTML =
-          '<div class="collection-error">' + esc(e.message) + "</div>";
+        document.getElementById("grid").textContent = error.message;
       });
     </script>
   </body>
