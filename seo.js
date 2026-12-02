@@ -2,8 +2,14 @@
 (function () {
   const ORIGIN = String(window.PARAZIT_SITE_ORIGIN || "").replace(/\/$/, "");
   const setMeta = (key, value, property) => {
-    let node = document.head.querySelector('meta[' + (property ? "property" : "name") + '="' + key + '"]');
-    if (!node) { node = document.createElement("meta"); node.setAttribute(property ? "property" : "name", key); document.head.appendChild(node); }
+    let node = document.head.querySelector(
+      "meta[" + (property ? "property" : "name") + '="' + key + '"]',
+    );
+    if (!node) {
+      node = document.createElement("meta");
+      node.setAttribute(property ? "property" : "name", key);
+      document.head.appendChild(node);
+    }
     node.content = value;
   };
   const absolute = (path) => {
@@ -14,7 +20,11 @@
     if (!ORIGIN) return;
     const url = absolute(path);
     let node = document.head.querySelector('link[rel="canonical"]');
-    if (!node) { node = document.createElement("link"); node.rel = "canonical"; document.head.appendChild(node); }
+    if (!node) {
+      node = document.createElement("link");
+      node.rel = "canonical";
+      document.head.appendChild(node);
+    }
     node.href = url;
     setMeta("og:url", url, true);
   };
@@ -41,7 +51,9 @@
   window.PARAZIT_SEO = { update, absolute, setCanonical };
   const imageMeta = document.querySelector('meta[property="og:image"]');
   const twitterImageMeta = document.querySelector('meta[name="twitter:image"]');
-  if (ORIGIN && imageMeta && imageMeta.content) imageMeta.content = absolute(imageMeta.content);
-  if (ORIGIN && twitterImageMeta && twitterImageMeta.content) twitterImageMeta.content = absolute(twitterImageMeta.content);
+  if (ORIGIN && imageMeta && imageMeta.content)
+    imageMeta.content = absolute(imageMeta.content);
+  if (ORIGIN && twitterImageMeta && twitterImageMeta.content)
+    twitterImageMeta.content = absolute(twitterImageMeta.content);
   setCanonical(location.pathname);
 })();

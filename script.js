@@ -404,13 +404,27 @@ function renderIndex() {
     tab.setAttribute("aria-selected", String(selected));
     tab.setAttribute("tabindex", selected ? "0" : "-1");
   });
-  const tabNames = { artists: "artists", exhibitions: "exhibitions", artworks: "works", documents: "documents", venues: "venues", snapshots: "snapshots" };
-  if (window.PARAZIT_SEO) window.PARAZIT_SEO.update({
-    title: "PARAZIT / INDEX — " + (tabNames[state.indexTab] || "artists"),
-    description: "Индекс PARAZIT: " + (tabNames[state.indexTab] || "artists") + " в связанном цифровом архиве с идентификаторами, отношениями и архивными источниками.",
-    robots: "index,follow,max-image-preview:large"
-  });
-  $("#indexContent").setAttribute("aria-labelledby", "tab-" + (state.indexTab || "artists"));
+  const tabNames = {
+    artists: "artists",
+    exhibitions: "exhibitions",
+    artworks: "works",
+    documents: "documents",
+    venues: "venues",
+    snapshots: "snapshots",
+  };
+  if (window.PARAZIT_SEO)
+    window.PARAZIT_SEO.update({
+      title: "PARAZIT / INDEX — " + (tabNames[state.indexTab] || "artists"),
+      description:
+        "Индекс PARAZIT: " +
+        (tabNames[state.indexTab] || "artists") +
+        " в связанном цифровом архиве с идентификаторами, отношениями и архивными источниками.",
+      robots: "index,follow,max-image-preview:large",
+    });
+  $("#indexContent").setAttribute(
+    "aria-labelledby",
+    "tab-" + (state.indexTab || "artists"),
+  );
   $("#indexContent").innerHTML =
     `<div class="index-list">${config.records.map((item, i) => `<button type="button" class="index-row" data-record-type="${config.type}" data-record-id="${esc(item.id)}"><span class="index-num">${String(i + 1).padStart(3, "0")} / ${esc(item.archiveId || "")}</span><span class="index-name">${esc(config.name(item))}</span><span class="index-role">${esc(config.meta(item))}</span></button>`).join("")}</div>`;
 }
@@ -487,8 +501,20 @@ function openRecord(type, id, updateHash = true) {
   const title = record.name || record.title || record.originalUrl || id;
   const description = record.description || record.bio || record.notes || "";
   const pageTitle = `${title} — ${labelFor(type).toLowerCase()} / PARAZIT`;
-  const pageDescription = String(description || `${title} — архивная запись PARAZIT. Тип записи: ${labelFor(type).toLowerCase()}; идентификатор: ${record.archiveId || id}.`).replace(/\s+/g, " ").slice(0, 300);
-  if (window.PARAZIT_SEO) window.PARAZIT_SEO.update({ title: pageTitle, description: pageDescription, image, imageAlt: title, robots: "noindex,follow" });
+  const pageDescription = String(
+    description ||
+      `${title} — архивная запись PARAZIT. Тип записи: ${labelFor(type).toLowerCase()}; идентификатор: ${record.archiveId || id}.`,
+  )
+    .replace(/\s+/g, " ")
+    .slice(0, 300);
+  if (window.PARAZIT_SEO)
+    window.PARAZIT_SEO.update({
+      title: pageTitle,
+      description: pageDescription,
+      image,
+      imageAlt: title,
+      robots: "noindex,follow",
+    });
   const detailHeadingId = "archive-record-heading";
   $("#recordDetail").innerHTML =
     `<div class="detail-head"><span class="eyebrow">${esc(labelFor(type))} / ${esc(record.archiveId || id)}</span><h2 id="${detailHeadingId}">${esc(title)}</h2><p>${esc(description)}</p></div>${image ? `<img class="detail-image" src="${esc(image)}" alt="${esc(title)}">` : ""}<div class="detail-grid">${detailCell("DATE / YEAR", record.start && record.end ? `${record.start} → ${record.end}` : record.year || record.date || record.capturedAt || "—")}${detailCell("STATUS", record.status || record.confidence || "—")}${detailCell("PLACE", venueName(record))}${detailCell("TYPE", record.type || record.role || record.platform || "—")}</div>${record.url ? `<a class="detail-action" href="${esc(record.url)}" target="_blank" rel="noopener">OPEN EXTERNAL RECORD →</a>` : ""}${renderRelations(rels)}${renderSources(sources)}`;
@@ -531,15 +557,34 @@ function routeFromHash() {
   const allowed = ["home", "archive", "gallery", "index", "about"];
   const view = allowed.includes(raw) ? raw : "home";
   const viewMeta = {
-    home: ["PARAZIT / DIGITAL ARCHIVE — цифровой архив", "Цифровой архив PARAZIT: выставочная история художественного объединения, художники, произведения, площадки, документы и визуальные материалы, связанные с источниками и архивными записями."],
-    archive: ["PARAZIT / ARCHIVE — выставочная хронология", "Хронология выставок, внешних проектов и ярмарочного участия PARAZIT с архивными идентификаторами, сведениями о площадках и источниками."],
-    gallery: ["PARAZIT / GALLERY — визуальный архив", "Визуальный индекс цифрового архива PARAZIT: изображения произведений и выставок, связанные с конкретными архивными записями."],
-    index: ["PARAZIT / INDEX — каталог записей", "Индекс цифрового архива PARAZIT: художники, выставки, произведения, документы, площадки и исторические версии сайта."],
-    about: ["PARAZIT / ABOUT — об архиве", "О цифровом архиве PARAZIT, его реляционной структуре, источниках, историческом сайте и текущих материалах."]
+    home: [
+      "PARAZIT / DIGITAL ARCHIVE — цифровой архив",
+      "Цифровой архив PARAZIT: выставочная история художественного объединения, художники, произведения, площадки, документы и визуальные материалы, связанные с источниками и архивными записями.",
+    ],
+    archive: [
+      "PARAZIT / ARCHIVE — выставочная хронология",
+      "Хронология выставок, внешних проектов и ярмарочного участия PARAZIT с архивными идентификаторами, сведениями о площадках и источниками.",
+    ],
+    gallery: [
+      "PARAZIT / GALLERY — визуальный архив",
+      "Визуальный индекс цифрового архива PARAZIT: изображения произведений и выставок, связанные с конкретными архивными записями.",
+    ],
+    index: [
+      "PARAZIT / INDEX — каталог записей",
+      "Индекс цифрового архива PARAZIT: художники, выставки, произведения, документы, площадки и исторические версии сайта.",
+    ],
+    about: [
+      "PARAZIT / ABOUT — об архиве",
+      "О цифровом архиве PARAZIT, его реляционной структуре, источниках, историческом сайте и текущих материалах.",
+    ],
   };
   if (window.PARAZIT_SEO && viewMeta[view]) {
     const meta = viewMeta[view];
-    window.PARAZIT_SEO.update({ title: meta[0], description: meta[1], robots: "index,follow,max-image-preview:large" });
+    window.PARAZIT_SEO.update({
+      title: meta[0],
+      description: meta[1],
+      robots: "index,follow,max-image-preview:large",
+    });
   }
   $$(".view").forEach((section) =>
     section.classList.toggle("active", section.dataset.view === view),
@@ -563,7 +608,8 @@ function bindEvents() {
     const current = tabs.indexOf(tab);
     let next = current;
     if (event.key === "ArrowRight") next = (current + 1) % tabs.length;
-    else if (event.key === "ArrowLeft") next = (current - 1 + tabs.length) % tabs.length;
+    else if (event.key === "ArrowLeft")
+      next = (current - 1 + tabs.length) % tabs.length;
     else if (event.key === "Home") next = 0;
     else if (event.key === "End") next = tabs.length - 1;
     else return;

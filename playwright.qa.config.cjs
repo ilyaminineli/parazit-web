@@ -15,7 +15,7 @@ module.exports = {
     actionTimeout: 10000,
     navigationTimeout: 30000,
     screenshot: "only-on-failure",
-    trace: "retain-on-failure"
+    trace: "retain-on-failure",
   },
-  outputDir: "test-results"
+  outputDir: "test-results",
 };

@@ -3,21 +3,36 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="description" content="Цифровой архив PARAZIT: выставочная история художественного объединения, художники, произведения, площадки, документы и визуальные материалы, связанные с источниками и архивными записями." />
+    <meta
+      name="description"
+      content="Цифровой архив PARAZIT: выставочная история художественного объединения, художники, произведения, площадки, документы и визуальные материалы, связанные с источниками и архивными записями."
+    />
     <meta name="robots" content="index,follow,max-image-preview:large" />
     <meta name="author" content="PARAZIT Digital Archive" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="PARAZIT / DIGITAL ARCHIVE" />
-    <meta property="og:description" content="Цифровой архив PARAZIT: выставки, художники, произведения, места и документы в связанной системе архивных записей." />
+    <meta
+      property="og:description"
+      content="Цифровой архив PARAZIT: выставки, художники, произведения, места и документы в связанной системе архивных записей."
+    />
     <meta property="og:site_name" content="PARAZIT Digital Archive" />
     <meta property="og:locale" content="ru_RU" />
     <meta property="og:image" content="images/venice-1.jpg" />
-    <meta property="og:image:alt" content="Фотодокументация из цифрового архива PARAZIT" />
+    <meta
+      property="og:image:alt"
+      content="Фотодокументация из цифрового архива PARAZIT"
+    />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="PARAZIT / DIGITAL ARCHIVE" />
-    <meta name="twitter:description" content="Цифровой архив PARAZIT: выставки, художники, произведения, места и документы в связанной системе архивных записей." />
+    <meta
+      name="twitter:description"
+      content="Цифровой архив PARAZIT: выставки, художники, произведения, места и документы в связанной системе архивных записей."
+    />
     <meta name="twitter:image" content="images/venice-1.jpg" />
-    <meta name="twitter:image:alt" content="Фотодокументация из цифрового архива PARAZIT" />
+    <meta
+      name="twitter:image:alt"
+      content="Фотодокументация из цифрового архива PARAZIT"
+    />
     <title>PARAZIT / DIGITAL ARCHIVE — цифровой архив</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -29,7 +44,37 @@
     <link rel="stylesheet" href="timeline.css" />
     <script src="site-config.js"></script>
     <script src="seo.js" defer></script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"#website","name":"PARAZIT Digital Archive","inLanguage":"ru","description":"Связанный цифровой архив художественного объединения PARAZIT.","publisher":{"@id":"#parazit"}},{"@type":"Organization","@id":"#parazit","name":"PARAZIT","url":"https://parazit.group/","sameAs":["https://t.me/PARAZIT_Group"]},{"@type":"WebPage","@id":"#webpage","name":"PARAZIT / DIGITAL ARCHIVE","description":"Цифровой архив PARAZIT: выставочная история, художники, произведения, площадки и документы.","inLanguage":"ru","about":{"@id":"#parazit"},"isPartOf":{"@id":"#website"}}]}</script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "#website",
+            "name": "PARAZIT Digital Archive",
+            "inLanguage": "ru",
+            "description": "Связанный цифровой архив художественного объединения PARAZIT.",
+            "publisher": { "@id": "#parazit" }
+          },
+          {
+            "@type": "Organization",
+            "@id": "#parazit",
+            "name": "PARAZIT",
+            "url": "https://parazit.group/",
+            "sameAs": ["https://t.me/PARAZIT_Group"]
+          },
+          {
+            "@type": "WebPage",
+            "@id": "#webpage",
+            "name": "PARAZIT / DIGITAL ARCHIVE",
+            "description": "Цифровой архив PARAZIT: выставочная история, художники, произведения, площадки и документы.",
+            "inLanguage": "ru",
+            "about": { "@id": "#parazit" },
+            "isPartOf": { "@id": "#website" }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#app">ПЕРЕЙТИ К СОДЕРЖАНИЮ</a>
@@ -62,7 +107,13 @@
             target="_blank"
             rel="noopener"
             >TELEGRAM ↗</a
-          ><button class="search-toggle" type="button" aria-label="Open search" aria-haspopup="dialog" aria-controls="searchDialog">
+          ><button
+            class="search-toggle"
+            type="button"
+            aria-label="Open search"
+            aria-haspopup="dialog"
+            aria-controls="searchDialog"
+          >
             SEARCH
           </button>
         </div>
@@ -151,7 +202,11 @@
             <div class="timeline-mini" id="timelineMini"></div>
           </section>
         </section>
-        <section class="view" data-view="archive" aria-labelledby="archiveHeading">
+        <section
+          class="view"
+          data-view="archive"
+          aria-labelledby="archiveHeading"
+        >
           <div class="page-header">
             <div>
               <span class="eyebrow">PZT-ARC-000</span>
@@ -196,9 +251,17 @@
           <div class="section-title">
             <span>FILTERED RECORDS</span><span>ALL MATCHING EXHIBITIONS</span>
           </div>
-          <div id="archiveResults" class="archive-list" aria-live="polite"></div>
+          <div
+            id="archiveResults"
+            class="archive-list"
+            aria-live="polite"
+          ></div>
         </section>
-        <section class="view" data-view="gallery" aria-labelledby="galleryHeading">
+        <section
+          class="view"
+          data-view="gallery"
+          aria-labelledby="galleryHeading"
+        >
           <div class="page-header">
             <div>
               <span class="eyebrow">IMAGE INDEX</span>
@@ -222,7 +285,11 @@
               документы, площадки и исторические версии сайта.
             </p>
           </div>
-          <div class="index-tabs" role="tablist" aria-label="Archive record types">
+          <div
+            class="index-tabs"
+            role="tablist"
+            aria-label="Archive record types"
+          >
             <button
               class="index-tab active"
               id="tab-artists"
@@ -237,21 +304,66 @@
             ><button
               class="index-tab"
               id="tab-exhibitions"
-              type="button" role="tab" aria-selected="false" aria-controls="indexContent" tabindex="-1"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="indexContent"
+              tabindex="-1"
               data-index-tab="exhibitions"
             >
               EXHIBITIONS</button
-            ><button class="index-tab" id="tab-artworks" type="button" role="tab" aria-selected="false" aria-controls="indexContent" tabindex="-1" data-index-tab="artworks">
+            ><button
+              class="index-tab"
+              id="tab-artworks"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="indexContent"
+              tabindex="-1"
+              data-index-tab="artworks"
+            >
               WORKS</button
-            ><button class="index-tab" id="tab-documents" type="button" role="tab" aria-selected="false" aria-controls="indexContent" tabindex="-1" data-index-tab="documents">
+            ><button
+              class="index-tab"
+              id="tab-documents"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="indexContent"
+              tabindex="-1"
+              data-index-tab="documents"
+            >
               DOCUMENTS</button
-            ><button class="index-tab" id="tab-venues" type="button" role="tab" aria-selected="false" aria-controls="indexContent" tabindex="-1" data-index-tab="venues">
+            ><button
+              class="index-tab"
+              id="tab-venues"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="indexContent"
+              tabindex="-1"
+              data-index-tab="venues"
+            >
               VENUES</button
-            ><button class="index-tab" id="tab-snapshots" type="button" role="tab" aria-selected="false" aria-controls="indexContent" tabindex="-1" data-index-tab="snapshots">
+            ><button
+              class="index-tab"
+              id="tab-snapshots"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="indexContent"
+              tabindex="-1"
+              data-index-tab="snapshots"
+            >
               SNAPSHOTS
             </button>
           </div>
-          <div id="indexContent" role="tabpanel" aria-labelledby="tab-artists" aria-live="polite"></div>
+          <div
+            id="indexContent"
+            role="tabpanel"
+            aria-labelledby="tab-artists"
+            aria-live="polite"
+          ></div>
         </section>
         <section class="view" data-view="about" aria-labelledby="aboutHeading">
           <div class="page-header">
@@ -346,7 +458,11 @@
         >
       </footer>
     </div>
-    <dialog id="searchDialog" class="search-dialog" aria-labelledby="globalSearchLabel">
+    <dialog
+      id="searchDialog"
+      class="search-dialog"
+      aria-labelledby="globalSearchLabel"
+    >
       <form method="dialog" class="search-panel" onsubmit="return false;">
         <button
           class="dialog-close"
@@ -365,7 +481,11 @@
         <div id="searchResults" class="search-results" aria-live="polite"></div>
       </form>
     </dialog>
-    <dialog id="recordDialog" class="record-dialog" aria-label="Archive record detail">
+    <dialog
+      id="recordDialog"
+      class="record-dialog"
+      aria-label="Archive record detail"
+    >
       <button
         class="dialog-close"
         type="button"
