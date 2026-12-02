@@ -409,6 +409,7 @@ function renderIndex() {
     description: "Индекс PARAZIT: " + (tabNames[state.indexTab] || "artists") + " в связанном цифровом архиве с идентификаторами, отношениями и архивными источниками.",
     robots: "index,follow,max-image-preview:large"
   });
+  $("#indexContent").setAttribute("aria-labelledby", "tab-" + (state.indexTab || "artists"));
   $("#indexContent").innerHTML =
     `<div class="index-list">${config.records.map((item, i) => `<button type="button" class="index-row" data-record-type="${config.type}" data-record-id="${esc(item.id)}"><span class="index-num">${String(i + 1).padStart(3, "0")} / ${esc(item.archiveId || "")}</span><span class="index-name">${esc(config.name(item))}</span><span class="index-role">${esc(config.meta(item))}</span></button>`).join("")}</div>`;
 }
@@ -492,7 +493,6 @@ function openRecord(type, id, updateHash = true) {
 function closeRecord() {
   const dialog = $("#recordDialog");
   if (dialog.open) dialog.close();
-  if (location.hash.startsWith("#record=")) history.pushState({}, "", "#index");
 }
 function goArchiveYear(year) {
   location.hash = "archive";
@@ -519,6 +519,9 @@ function routeFromHash() {
     );
     return;
   }
+  // A browser Back/Forward transition away from a record must dismiss its modal.
+  const recordDialog = $("#recordDialog");
+  if (recordDialog?.open) recordDialog.close();
   const allowed = ["home", "archive", "gallery", "index", "about"];
   const view = allowed.includes(raw) ? raw : "home";
   const viewMeta = {
@@ -535,15 +538,34 @@ function routeFromHash() {
   $(".view").forEach((section) =>
     section.classList.toggle("active", section.dataset.view === view),
   );
-  $$(".primary-nav [data-route]").forEach((link) =>
-    link.classList.toggle("active", link.dataset.route === view),
-  );
+  $(".primary-nav [data-route]").forEach((link) => {
+    const current = link.dataset.route === view;
+    link.classList.toggle("active", current);
+    if (current) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
   if (view !== "home") $("#app")?.focus({ preventScroll: true });
 }
 
 function bindEvents() {
   window.addEventListener("hashchange", routeFromHash);
   window.addEventListener("popstate", routeFromHash);
+  document.addEventListener("keydown", (event) => {
+    const tab = event.target.closest(".index-tab");
+    if (!tab) return;
+    const tabs = $(".index-tab");
+    const current = tabs.indexOf(tab);
+    let next = current;
+    if (event.key === "ArrowRight") next = (current + 1) % tabs.length;
+    else if (event.key === "ArrowLeft") next = (current - 1 + tabs.length) % tabs.length;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = tabs.length - 1;
+    else return;
+    event.preventDefault();
+    state.indexTab = tabs[next].dataset.indexTab;
+    renderIndex();
+    tabs[next].focus();
+  });
   document.addEventListener("click", (event) => {
     const route = event.target.closest("[data-route]");
     if (route) {
@@ -592,8 +614,10 @@ function bindEvents() {
     $("#globalSearch")?.blur(),
   );
   $("#recordDialog")?.addEventListener("close", () => {
+    // The record URL is a transient modal state; replace it rather than adding
+    // a second history entry so Back/Forward behaves like normal navigation.
     if (location.hash.startsWith("#record="))
-      history.pushState({}, "", "#index");
+      history.replaceState({}, "", "#index");
   });
 }
 
