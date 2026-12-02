@@ -85,7 +85,7 @@ test("desktop archive routes, search, tabs and record dialog work", async ({ pag
 
   // The homepage-only material strip must not leak into the routed views.
   await expect(page.locator('[data-view="home"] .materials-home-grid')).toBeAttached();
-  await expect(page.locator("main > .home-section.materials-home-grid")).toHaveCount(0);
+  await expect(page.locator("main > .home-section").filter({ hasText: "NEW.MATERIALS" })).toHaveCount(0);
 
   await page.locator('a[data-route="index"]').click();
   await expect(page.locator('[data-view="index"]')).toBeVisible();
