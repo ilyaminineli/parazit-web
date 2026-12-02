@@ -10,6 +10,7 @@ const state = {
   relations: [],
   indexTab: "artists",
 };
+let recordReturnRoute = "home";
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -466,12 +467,17 @@ function renderSources(sources) {
 function openRecord(type, id, updateHash = true) {
   const record = getRecord(type, id);
   if (!record) return;
-  if (updateHash)
+  if (updateHash) {
+    recordReturnRoute =
+      document.querySelector(".view.active")?.dataset.view || "home";
     history.pushState(
-      { type, id },
+      { type, id, returnTo: recordReturnRoute },
       "",
       `#record=${encodeURIComponent(type)}:${encodeURIComponent(id)}`,
     );
+  } else {
+    recordReturnRoute = history.state?.returnTo || recordReturnRoute;
+  }
   const dialog = $("#recordDialog");
   const rels = related(type, id);
   const sources = (record.sourceIds || [])
@@ -614,10 +620,12 @@ function bindEvents() {
     $("#globalSearch")?.blur(),
   );
   $("#recordDialog")?.addEventListener("close", () => {
-    // The record URL is a transient modal state; replace it rather than adding
-    // a second history entry so Back/Forward behaves like normal navigation.
-    if (location.hash.startsWith("#record="))
-      history.replaceState({}, "", "#index");
+    // Restore the view from which the record was opened. Replacing this
+    // transient hash keeps the browser history free of duplicate modal entries.
+    if (location.hash.startsWith("#record=")) {
+      history.replaceState({}, "", "#" + recordReturnRoute);
+      routeFromHash();
+    }
   });
 }
 
