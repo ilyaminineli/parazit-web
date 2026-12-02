@@ -225,30 +225,33 @@
           <div class="index-tabs" role="tablist" aria-label="Archive record types">
             <button
               class="index-tab active"
+              id="tab-artists"
               type="button"
               role="tab"
               aria-selected="true"
+              aria-controls="indexContent"
               tabindex="0"
               data-index-tab="artists"
             >
               ARTISTS</button
             ><button
               class="index-tab"
-              type="button" role="tab" aria-selected="false" tabindex="-1"
+              id="tab-exhibitions"
+              type="button" role="tab" aria-selected="false" aria-controls="indexContent" tabindex="-1"
               data-index-tab="exhibitions"
             >
               EXHIBITIONS</button
-            ><button class="index-tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-index-tab="artworks">
+            ><button class="index-tab" id="tab-artworks" type="button" role="tab" aria-selected="false" aria-controls="indexContent" tabindex="-1" data-index-tab="artworks">
               WORKS</button
-            ><button class="index-tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-index-tab="documents">
+            ><button class="index-tab" id="tab-documents" type="button" role="tab" aria-selected="false" aria-controls="indexContent" tabindex="-1" data-index-tab="documents">
               DOCUMENTS</button
-            ><button class="index-tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-index-tab="venues">
+            ><button class="index-tab" id="tab-venues" type="button" role="tab" aria-selected="false" aria-controls="indexContent" tabindex="-1" data-index-tab="venues">
               VENUES</button
-            ><button class="index-tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-index-tab="snapshots">
+            ><button class="index-tab" id="tab-snapshots" type="button" role="tab" aria-selected="false" aria-controls="indexContent" tabindex="-1" data-index-tab="snapshots">
               SNAPSHOTS
             </button>
           </div>
-          <div id="indexContent" role="tabpanel" aria-live="polite"></div>
+          <div id="indexContent" role="tabpanel" aria-labelledby="tab-artists" aria-live="polite"></div>
         </section>
         <section class="view" data-view="about" aria-labelledby="aboutHeading">
           <div class="page-header">
