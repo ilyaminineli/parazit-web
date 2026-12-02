@@ -398,7 +398,7 @@ function renderIndex() {
     },
   };
   const config = configs[state.indexTab] || configs.artists;
-  $(".index-tab").forEach((tab) => {
+  $$(".index-tab").forEach((tab) => {
     const selected = tab.dataset.indexTab === state.indexTab;
     tab.classList.toggle("active", selected);
     tab.setAttribute("aria-selected", String(selected));
@@ -541,10 +541,10 @@ function routeFromHash() {
     const meta = viewMeta[view];
     window.PARAZIT_SEO.update({ title: meta[0], description: meta[1], robots: "index,follow,max-image-preview:large" });
   }
-  $(".view").forEach((section) =>
+  $$(".view").forEach((section) =>
     section.classList.toggle("active", section.dataset.view === view),
   );
-  $(".primary-nav [data-route]").forEach((link) => {
+  $$(".primary-nav [data-route]").forEach((link) => {
     const current = link.dataset.route === view;
     link.classList.toggle("active", current);
     if (current) link.setAttribute("aria-current", "page");
@@ -559,7 +559,7 @@ function bindEvents() {
   document.addEventListener("keydown", (event) => {
     const tab = event.target.closest(".index-tab");
     if (!tab) return;
-    const tabs = $(".index-tab");
+    const tabs = $$(".index-tab");
     const current = tabs.indexOf(tab);
     let next = current;
     if (event.key === "ArrowRight") next = (current + 1) % tabs.length;
