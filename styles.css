@@ -2,7 +2,7 @@
   --paper: #f3f2ee;
   --white: #fff;
   --black: #0b0b0b;
-  --red: #ed1010;
+  --red: #d90000;
   --gray: #707070;
   --line: #151515;
   --soft-line: #c8c7c2;
@@ -891,7 +891,12 @@ main {
   }
   .red-module h1 {
     margin-top: 45px;
-    font-size: 6rem;
+    font-size: clamp(4rem, 20vw, 6rem);
+  }
+  .primary-nav a {
+    padding-left: 8px;
+    padding-right: 8px;
+    font-size: 1rem;
   }
   .stats {
     grid-template-columns: repeat(2, 1fr);
