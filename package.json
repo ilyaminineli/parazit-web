@@ -1,0 +1,7 @@
+{
+  "name": "parazit-web",
+  "private": true,
+  "scripts": {
+    "test:browser": "playwright test --config=playwright.qa.config.cjs"
+  }
+}
